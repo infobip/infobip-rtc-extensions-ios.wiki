@@ -1,7 +1,8 @@
-- [`init(_ mode: RTCVideoFilterMode = .none, _ virtualBackground: CIImage? = nil, _ blurRadius: Int = 30)`](#init)
+- [`init(_ mode: RTCVideoFilterMode = .none, _ virtualBackground: CIImage? = nil, _ blurRadius: Int = 30, _ fps: Int = 30)`](#init)
 - [`mode: RTCVideoFilterMode`](#mode)
 - [`virtualBackground: CIImage?`](#virtual-background)
 - [`blurRadius: Int`](#blur-radius)
+- [`fps: Int`](#fps)
 
 \
 \
@@ -15,8 +16,8 @@ This method creates a new instance of `RTCVideoFilterOptions`.
 
 ### Arguments
 
-- `mode`: [`RTCVideoFilterMode`](./RTCVideoFilterMode) - Optional enum value representing the desired mode to be used for
-  video filtering. The default value is [`.none`](./RTCVideoFilterMode#none).
+- `mode`: [`RTCVideoFilterMode`](./RTCVideoFilterMode) - Optional enum value representing the desired mode to be used
+  for video filtering. The default value is [`.none`](./RTCVideoFilterMode#none).
 - `virtualBackground`: [`CIImage?`](https://developer.apple.com/documentation/coreimage/ciimage) - Optional value
   representing the image to be used as the virtual background. This image is applied only when the filter mode is set
   to [`.virtualBackground`](./RTCVideoFilterMode#virtual-background). The default value is `nil` which will not render
@@ -28,6 +29,8 @@ This method creates a new instance of `RTCVideoFilterOptions`.
   or decrease the blurring effect, allowing you to customize the visual appearance of the background as needed. This
   radius is used only when the filter mode is set to [`.backgroundBlur`](./RTCVideoFilterMode#background-blur). The
   default value is `30`, which applies a medium level of blur to the background.
+- `fps`: [`Int`](https://developer.apple.com/documentation/swift/int) - Optional value representing the desired frame
+  rate for the filtered video stream. The default value is 30 frames per second (FPS).
 
 ### Returns
 
@@ -37,8 +40,8 @@ This method creates a new instance of `RTCVideoFilterOptions`.
 ### Example
 
 ```swift
-// Create an RTCVideoFilterOptions object with mode set to .backgroundBlur and blur radius set to 50
-let options = RTCVideoFilterOptions(.backgroundBlur, nil, 50)
+// Create an RTCVideoFilterOptions object with mode set to .backgroundBlur, blur radius set to 50 and fps set to 24
+let options = RTCVideoFilterOptions(.backgroundBlur, nil, 50, 24)
 ```
 
 \
@@ -130,4 +133,33 @@ options.blurRadius = 50
 
 // Retrieve the previously set blur radius
 let blurRadius = options.blurRadius
+```
+
+\
+\
+<a name="fps"></a>
+
+## `fps`
+
+### Description
+
+Writable property that represents the desired frame
+rate for the filtered video stream.
+
+### Returns
+
+- [`Int`](https://developer.apple.com/documentation/swift/int) - The desired frame rate for the filtered stream. The
+  default value is `30`.
+
+### Example
+
+```swift
+// Create an RTCVideoFilterOptions object
+let options = RTCVideoFilterOptions()
+
+// Set the fps to 24
+options.fps = 24
+
+// Retrieve the previously set fps
+let fps = options.fps
 ```
